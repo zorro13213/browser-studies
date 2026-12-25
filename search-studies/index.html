@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Studies — Учебные заведения России</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+<style>
+:root{--text:#fff;--muted:#c8d0db;--border:rgba(255,255,255,.15);--nav:rgba(10,15,40,.75);--nav-text:#fff;--card:rgba(255,255,255,.08);--card-hover:rgba(255,255,255,.14);--input-bg:rgba(255,255,255,.1);--input-text:#fff;--placeholder:rgba(255,255,255,.6);--option-bg:#1a1f3d;--option-text:#fff;--site-link-bg:rgba(255,255,255,.15);--site-link-color:#a8d8ff;--fav-bg:rgba(255,255,255,.15);--snow-color:#fff;--snow-shadow:rgba(255,255,255,.8);--alert-info-bg:rgba(13,202,240,.15);--alert-info-color:#a8e6ff;--alert-info-border:rgba(13,202,240,.3);--desc-bg:rgba(74,144,226,.12);--desc-color:#d0e0ff;--desc-border:rgba(74,144,226,.3);--chip-bg:rgba(255,255,255,.1);--chip-color:#a8d8ff;--chat-bg:rgba(15,20,45,.95);--msg-bot-bg:rgba(255,255,255,.12);--typing-bg:rgba(255,255,255,.12);--typing-dot:#c8d0db;--hr:rgba(255,255,255,.15);--stats-bg:rgba(255,255,255,.05);--filter-bg:rgba(255,255,255,.08);--outline-border:rgba(255,255,255,.5);--outline-color:#fff;}
+[data-theme="light"]{--text:#1a2233;--muted:#5a6577;--border:rgba(30,50,90,.12);--nav:rgba(255,255,255,.85);--nav-text:#1a2233;--card:rgba(255,255,255,.82);--card-hover:rgba(255,255,255,.95);--input-bg:rgba(255,255,255,.92);--input-text:#1a2233;--placeholder:rgba(40,60,90,.5);--option-bg:#ffffff;--option-text:#1a2233;--site-link-bg:rgba(255,255,255,.9);--site-link-color:#1a6fc4;--fav-bg:rgba(255,255,255,.9);--snow-color:#ffffff;--snow-shadow:rgba(120,140,180,.7);--alert-info-bg:rgba(13,110,253,.1);--alert-info-color:#0a5aa8;--alert-info-border:rgba(13,110,253,.3);--desc-bg:rgba(74,144,226,.14);--desc-color:#2a4a7a;--desc-border:rgba(74,144,226,.35);--chip-bg:rgba(255,255,255,.9);--chip-color:#1a6fc4;--chat-bg:rgba(255,255,255,.96);--msg-bot-bg:rgba(30,50,90,.08);--typing-bg:rgba(30,50,90,.08);--typing-dot:#5a6577;--hr:rgba(30,50,90,.12);--stats-bg:rgba(30,50,90,.05);--filter-bg:rgba(255,255,255,.82);--outline-border:rgba(30,50,90,.4);--outline-color:#1a2233;}
+body{margin:0;min-height:100vh;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:radial-gradient(ellipse at 20% 80%, rgba(80,60,120,.4) 0%, transparent 50%),radial-gradient(ellipse at 80% 20%, rgba(40,60,100,.5) 0%, transparent 50%),radial-gradient(ellipse at 50% 50%, rgba(20,30,60,.8) 0%, transparent 70%),linear-gradient(180deg, #05060f 0%, #0a0f24 40%, #141b3d 70%, #1e2550 100%);background-attachment:fixed;overflow-x:hidden;position:relative;transition:color .5s;}
+[data-theme="light"] body{background:linear-gradient(180deg,#a9d4ff 0%,#cfe8ff 38%,#eaf5ff 68%,#f3f8fc 100%);}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(1px 1px at 10% 20%, #fff, transparent),radial-gradient(1px 1px at 30% 60%, #fff, transparent),radial-gradient(1px 1px at 50% 10%, #fff, transparent),radial-gradient(1.5px 1.5px at 70% 40%, #fff, transparent),radial-gradient(1px 1px at 90% 80%, #fff, transparent),radial-gradient(1px 1px at 15% 85%, #fff, transparent),radial-gradient(1.5px 1.5px at 45% 45%, #fff, transparent),radial-gradient(1px 1px at 85% 15%, #fff, transparent),radial-gradient(1px 1px at 25% 35%, #fff, transparent),radial-gradient(1px 1px at 65% 75%, #fff, transparent),radial-gradient(1px 1px at 5% 50%, #fff, transparent),radial-gradient(1.5px 1.5px at 55% 90%, #fff, transparent),radial-gradient(1px 1px at 95% 55%, #fff, transparent),radial-gradient(1px 1px at 35% 5%, #fff, transparent),radial-gradient(1px 1px at 75% 95%, #fff, transparent);background-size:300px 300px;pointer-events:none;z-index:0;animation:twinkle 4s ease-in-out infinite alternate;transition:opacity .5s;}
+[data-theme="light"] body::before{animation:none;opacity:0;}
+@keyframes twinkle{from{opacity:.6;}to{opacity:1;}}
+body::after{content:'';position:fixed;bottom:-80px;left:15%;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #3a3a4a 0%, #1a1a2a 40%, #000 100%);box-shadow:inset -20px -20px 40px rgba(0,0,0,.9), 0 0 60px rgba(100,100,150,.2);pointer-events:none;z-index:0;transition:opacity .5s;}
+[data-theme="light"] body::after{opacity:0;}
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s;overflow:hidden;}
+[data-theme="light"] .scene{opacity:1;}
+.sun{position:absolute;top:11%;left:25%;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#ffffff 0%,#fff7da 38%,#ffe9a8 62%,rgba(255,224,120,.45) 78%,transparent 100%);box-shadow:0 0 80px 40px rgba(255,240,180,.6);animation:sunGlow 6s ease-in-out infinite;}
+@keyframes sunGlow{0%,100%{box-shadow:0 0 80px 40px rgba(255,240,180,.5);}50%{box-shadow:0 0 120px 60px rgba(255,240,180,.75);}}
+.clouds{position:absolute;left:-10%;right:-10%;top:34%;height:42%;filter:blur(1px);animation:drift 60s linear infinite;background:radial-gradient(200px 80px at 12% 45%, rgba(255,255,255,.95), transparent 72%),radial-gradient(260px 95px at 38% 60%, rgba(255,255,255,.9), transparent 72%),radial-gradient(220px 85px at 62% 42%, rgba(255,255,255,.95), transparent 72%),radial-gradient(280px 100px at 88% 62%, rgba(255,255,255,.85), transparent 72%),radial-gradient(160px 70px at 50% 30%, rgba(255,255,255,.8), transparent 72%);}
+@keyframes drift{0%{transform:translateX(0);}50%{transform:translateX(40px);}100%{transform:translateX(0);}}
+.mountains{position:absolute;bottom:0;left:0;right:0;height:32vh;}
+.mountains svg{width:100%;height:100%;display:block;}
+.snowflake{position:fixed;top:-20px;color:var(--snow-color);font-size:1em;text-shadow:0 0 5px var(--snow-shadow);pointer-events:none;z-index:1;user-select:none;animation:fall linear infinite;}
+@keyframes fall{0%{transform:translateY(-10vh) translateX(0) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) translateX(100px) rotate(360deg);opacity:.3;}}
+.container,.container-fluid{position:relative;z-index:2;}
+.text-muted{color:var(--muted)!important;}
+.form-control,.form-select{background:var(--input-bg);color:var(--input-text);border-color:var(--border);backdrop-filter:blur(10px);}
+.form-control::placeholder{color:var(--placeholder);}
+.form-control:focus,.form-select:focus{background:var(--input-bg);color:var(--input-text);border-color:rgba(74,144,226,.6);box-shadow:0 0 0 .2rem rgba(74,144,226,.2);}
+.form-select option{background:var(--option-bg);color:var(--option-text);}
+.navbar{background:var(--nav)!important;backdrop-filter:blur(15px);border-bottom:1px solid var(--border);}
+.navbar-brand,.navbar .text-white{color:var(--nav-text)!important;}
+[data-theme="light"] .navbar .btn-light{background:#1a2233;color:#fff;border-color:#1a2233;}
+[data-theme="light"] .navbar .btn-light:hover{background:#0d1424;color:#fff;}
+[data-theme="light"] .navbar .btn-outline-light{border-color:rgba(30,50,90,.4);color:#1a2233;}
+[data-theme="light"] .navbar .btn-outline-light:hover{background:rgba(30,50,90,.1);color:#1a2233;}
+.page{display:none;}.page.active{display:block;}
+.card{background:var(--card);border:1px solid var(--border);color:var(--text);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 32px rgba(0,0,0,.18);}
+.card-inst{transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer;position:relative;}
+.card-inst:hover{transform:translateY(-8px);background:var(--card-hover);box-shadow:0 12px 40px rgba(100,120,200,.3);}
+.site-link{position:absolute;top:10px;right:10px;background:var(--site-link-bg);color:var(--site-link-color);padding:4px 10px;border-radius:20px;font-size:.75rem;text-decoration:none;z-index:10;font-weight:500;backdrop-filter:blur(5px);border:1px solid var(--border);}
+.site-link:hover{background:rgba(74,144,226,.25);color:var(--site-link-color);}
+.fav-btn{position:absolute;top:10px;left:10px;background:var(--fav-bg);border:1px solid var(--border);font-size:1.1rem;padding:4px 8px;border-radius:50%;cursor:pointer;z-index:10;line-height:1;backdrop-filter:blur(5px);}
+.fav-btn:hover{background:rgba(74,144,226,.2);}
+.fav-btn.active{background:rgba(220,53,69,.85);border-color:rgba(220,53,69,.5);}
+.icon-large{font-size:4rem;margin-bottom:1rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));}
+.icon-huge{font-size:6rem;margin-bottom:1rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));}
+.theme-toggle,.lang-toggle{background:transparent;border:1px solid var(--outline-border);color:var(--outline-color);padding:4px 10px;border-radius:20px;cursor:pointer;font-size:1rem;transition:background .2s;}
+.theme-toggle{font-size:1.2rem;}
+.lang-toggle{font-weight:600;margin-right:8px;min-width:48px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:4px;}
+.theme-toggle:hover,.lang-toggle:hover{background:rgba(74,144,226,.15);}
+.filter-bar{background:var(--filter-bg);padding:15px;border-radius:12px;margin-bottom:20px;border:1px solid var(--border);backdrop-filter:blur(10px);}
+.website-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#4a90e2,#6a5acd);color:#fff!important;padding:10px 22px;border-radius:25px;text-decoration:none;font-weight:500;transition:all .2s;box-shadow:0 4px 15px rgba(74,144,226,.4);}
+.website-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(74,144,226,.6);color:#fff!important;}
+.website-url{color:var(--muted);font-size:.9rem;margin-top:5px;}
+.badge-fav{background:#dc3545;color:#fff;border-radius:50%;font-size:.7rem;padding:2px 6px;min-width:18px;text-align:center;margin-left:4px;}
+.btn-primary{background:linear-gradient(135deg,#4a90e2,#6a5acd);border:none;box-shadow:0 4px 12px rgba(74,144,226,.4);color:#fff;}
+.btn-primary:hover{background:linear-gradient(135deg,#5aa0f2,#7a6add);transform:translateY(-1px);color:#fff;}
+.btn-success{background:linear-gradient(135deg,#28a745,#20c997);border:none;color:#fff;}
+.btn-outline-light{border-color:var(--outline-border);color:var(--outline-color);}
+.btn-outline-light:hover{background:rgba(74,144,226,.15);color:var(--outline-color);}
+.alert-info{background:var(--alert-info-bg);color:var(--alert-info-color);border-color:var(--alert-info-border);}
+.alert-danger{background:rgba(220,53,69,.15);color:#b02a37;border-color:rgba(220,53,69,.3);}
+.alert-success{background:rgba(40,167,69,.15);color:#1e7e34;border-color:rgba(40,167,69,.3);}
+h2,h3,h4,h5{color:var(--text);}.card-title{color:var(--text);}hr{border-color:var(--hr);}
+.stats-bar{background:var(--stats-bg);padding:10px 15px;border-radius:8px;margin-bottom:15px;font-size:.9rem;color:var(--muted);}
+.stats-bar b{color:var(--text);}
+.form-label{color:var(--muted);}
+.inst-description-box{background:var(--desc-bg);border:1px solid var(--desc-border);border-radius:12px;padding:16px 20px;margin:20px 0;text-align:center;}
+.inst-description-box p{color:var(--desc-color);font-size:1.05rem;line-height:1.6;margin:0;font-style:italic;}
+.pagination-bar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0 36px;padding:12px 16px;background:var(--filter-bg);border:1px solid var(--border);border-radius:12px;backdrop-filter:blur(10px);}
+.pagination-bar .btn:disabled{opacity:.45;cursor:not-allowed;}
+.pagination-info{color:var(--muted);font-size:.92rem;}
+.pagination-info b{color:var(--text);}
+.chat-fab{position:fixed;bottom:24px;right:24px;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#4a90e2,#6a5acd);color:#fff;border:none;font-size:1.8rem;cursor:pointer;z-index:9999;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(74,144,226,.5);transition:transform .25s;animation:fabPulse 2.5s infinite;}
+.chat-fab:hover{transform:scale(1.1);}
+@keyframes fabPulse{0%,100%{box-shadow:0 6px 24px rgba(74,144,226,.5);}50%{box-shadow:0 6px 32px rgba(106,90,205,.8);}}
+.chat-fab .unread-dot{position:absolute;top:6px;right:6px;width:14px;height:14px;background:#28a745;border:2px solid #fff;border-radius:50%;}
+.chat-window{position:fixed;bottom:100px;right:24px;width:360px;height:520px;max-height:calc(100vh - 130px);background:var(--chat-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.4);z-index:9999;display:flex;flex-direction:column;transform:translateY(20px) scale(.95);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.34,1.56,.64,1);}
+.chat-window.open{transform:translateY(0) scale(1);opacity:1;pointer-events:auto;}
+.chat-header{background:linear-gradient(135deg,#2c3e6b,#3a4a7a);padding:14px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.1);}
+.chat-avatar{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.chat-title{font-weight:600;font-size:1.05rem;color:#fff;line-height:1.2;}
+.chat-status{font-size:.8rem;color:#7ee8a0;display:flex;align-items:center;gap:5px;}
+.chat-status .dot{width:8px;height:8px;background:#28a745;border-radius:50%;animation:blink 1.6s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.4;}}
+.chat-close{margin-left:auto;background:transparent;border:none;color:rgba(255,255,255,.7);font-size:1.4rem;cursor:pointer;line-height:1;}
+.chat-close:hover{color:#fff;}
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;}
+.chat-body::-webkit-scrollbar{width:6px;}
+.chat-body::-webkit-scrollbar-thumb{background:rgba(120,140,180,.4);border-radius:3px;}
+.msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:.92rem;line-height:1.45;word-wrap:break-word;animation:msgIn .3s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.msg.bot{align-self:flex-start;background:var(--msg-bot-bg);border:1px solid var(--border);border-bottom-left-radius:4px;color:var(--text);}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,#4a90e2,#6a5acd);color:#fff;border-bottom-right-radius:4px;}
+.msg a{color:#1a6fc4;text-decoration:underline;}
+.msg.user a{color:#cfe4ff;}
+.msg b{color:inherit;}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 16px;background:var(--typing-bg);border-radius:16px;border-bottom-left-radius:4px;}
+.typing span{width:8px;height:8px;background:var(--typing-dot);border-radius:50%;animation:type 1.2s infinite;}
+.typing span:nth-child(2){animation-delay:.2s;}
+.typing span:nth-child(3){animation-delay:.4s;}
+@keyframes type{0%,60%,100%{transform:translateY(0);opacity:.4;}30%{transform:translateY(-6px);opacity:1;}}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;}
+.chip{background:var(--chip-bg);border:1px solid var(--border);color:var(--chip-color);font-size:.78rem;padding:5px 11px;border-radius:14px;cursor:pointer;transition:all .2s;}
+.chip:hover{background:rgba(74,144,226,.2);color:var(--chip-color);}
+.chat-input-row{display:flex;align-items:center;gap:8px;padding:12px;border-top:1px solid var(--border);background:rgba(120,140,180,.08);}
+.chat-input-row input{flex:1;background:var(--input-bg);border:1px solid var(--border);color:var(--input-text);border-radius:22px;padding:9px 16px;font-size:.92rem;outline:none;}
+.chat-input-row input:focus{border-color:rgba(74,144,226,.6);}
+.chat-input-row input::placeholder{color:var(--placeholder);}
+.chat-send{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4a90e2,#6a5acd);border:none;color:#fff;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s;}
+.chat-send:hover{transform:scale(1.1);}
+#map{width:100%;height:600px;border-radius:12px;z-index:1;}
+.map-container{position:relative;margin-bottom:30px;}
+.map-controls{position:absolute;top:15px;right:15px;z-index:1000;background:var(--chat-bg);backdrop-filter:blur(15px);padding:15px;border-radius:12px;border:1px solid var(--border);width:280px;max-height:570px;overflow-y:auto;}
+.map-controls h5{color:var(--text);margin-bottom:10px;font-size:1rem;}
+.map-controls hr{border-color:var(--hr);margin:10px 0;}
+.map-controls .form-check-label{color:var(--text);font-size:.9rem;}
+.map-controls .form-control{margin-bottom:10px;}
+.map-legend{position:absolute;bottom:15px;left:15px;z-index:1000;background:var(--chat-bg);backdrop-filter:blur(15px);padding:12px;border-radius:8px;border:1px solid var(--border);}
+.legend-item{display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--text);font-size:.85rem;}
+.legend-item:last-child{margin-bottom:0;}
+.legend-color{width:16px;height:16px;border-radius:50%;}
+.leaflet-popup-content-wrapper{background:var(--chat-bg);color:var(--text);border-radius:12px;}
+.leaflet-popup-tip{background:var(--chat-bg);}
+.leaflet-popup-content{margin:12px 16px;}
+.leaflet-popup-content b{color:var(--text);}
+.leaflet-popup-content a{color:#4a90e2;}
+@media(max-width:768px){#map{height:400px;}.map-controls{position:static;width:100%;margin-bottom:15px;max-height:none;}}
+@media(max-width:480px){.chat-window{right:10px;left:10px;width:auto;bottom:90px;height:calc(100vh - 110px);}}
+
+/* === УЛУЧШЕННОЕ ОФОРМЛЕНИЕ И ИКОНКИ === */
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-shadow: 0 2px 10px rgba(74, 144, 226, 0.35);
+}
+.card-inst {
+    border-radius: 16px;
+    overflow: hidden;
+}
+.card-inst::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(120,170,255,0.35), rgba(160,110,255,0.12), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+.icon-large {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(74,144,226,0.22), rgba(106,90,205,0.22));
+    border: 1px solid rgba(255,255,255,0.18);
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+}
+.btn-primary, .btn-success, .website-btn {
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+.filter-bar {
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+}
+
+/* === МИНИ-ПЛЕЕР ПЕСЕН РЯДОМ С ЧАТОМ === */
+.music-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 100px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b9d, #6a5acd);
+    color: #fff;
+    border: none;
+    font-size: 1.65rem;
+    cursor: pointer;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 24px rgba(255, 107, 157, 0.45);
+    transition: transform .25s, box-shadow .25s;
+}
+.music-fab:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 28px rgba(255, 107, 157, 0.65);
+}
+.music-fab.playing {
+    animation: musicPulse 1.8s infinite;
+}
+@keyframes musicPulse {
+    0%, 100% { box-shadow: 0 6px 24px rgba(255, 107, 157, 0.5); }
+    50% { box-shadow: 0 0 0 12px rgba(255, 107, 157, 0); }
+}
+.music-player-window {
+    position: fixed;
+    bottom: 100px;
+    right: 100px;
+    width: 310px;
+    background: var(--chat-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(0,0,0,.45);
+    z-index: 9999;
+    transform: translateY(20px) scale(.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: all .28s cubic-bezier(.34,1.56,.64,1);
+    color: var(--text);
+}
+.music-player-window.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+}
+.music-header {
+    background: linear-gradient(135deg, #4b2c5e, #3a4a7a);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    font-weight: 600;
+}
+.music-body {
+    padding: 14px 16px;
+}
+.track-title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.track-artist {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+.music-progress {
+    width: 100%;
+    accent-color: #ff6b9d;
+    cursor: pointer;
+    margin-bottom: 4px;
+}
+.music-times {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+.music-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+.music-btn {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: transform .15s, background .15s;
+}
+.music-btn:hover {
+    background: rgba(255,107,157,0.28);
+    transform: scale(1.08);
+}
+.music-btn.play-main {
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, #ff6b9d, #6a5acd);
+    color: #fff;
+    border: none;
+    font-size: 1.2rem;
+}
+.track-list {
+    max-height: 150px;
+    overflow-y: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.track-item {
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background .15s;
+}
+.track-item:hover {
+    background: rgba(255,255,255,0.1);
+}
+.track-item.active {
+    background: linear-gradient(135deg, rgba(255,107,157,0.28), rgba(106,90,205,0.28));
+    font-weight: 600;
+}
+.volume-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.82rem;
+}
+.volume-row input {
+    flex: 1;
+    accent-color: #6a5acd;
+    cursor: pointer;
+}
+@media(max-width:480px){
+    .music-fab { right: 94px; bottom: 20px; width: 56px; height: 56px; font-size: 1.4rem; }
+    .music-player-window { right: 10px; left: 10px; width: auto; bottom: 90px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="clouds"></div>
+    <div class="mountains">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path fill="#b8c8dd" fill-opacity="0.7" d="M0,224 C180,160 360,256 540,208 C720,160 900,256 1080,208 C1260,160 1380,224 1440,208 L1440,320 L0,320 Z"></path>
+            <path fill="#8fa3bf" fill-opacity="0.85" d="M0,272 C200,224 400,288 600,256 C800,224 1000,288 1200,256 C1320,236 1400,272 1440,264 L1440,320 L0,320 Z"></path>
+        </svg>
+    </div>
+</div>
+
+<div id="snowContainer"></div>
+
+<div id="loginPage" class="page">
+    <div class="container"><div class="row justify-content-center mt-5"><div class="col-md-4">
+        <div class="card shadow"><div class="card-body">
+            <div class="d-flex justify-content-end mb-2">
+                <button class="lang-toggle" onclick="toggleLanguage()" title="Switch language">EN</button>
+            </div>
+            <h3 class="text-center mb-4" id="loginTitle">🔐 Вход в Search Studies</h3>
+            <div id="loginAlert"></div>
+            <form id="loginForm">
+                <div class="mb-3"><label class="form-label" id="loginLabel">Логин</label><input type="text" id="loginInput" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label" id="passwordLabel">Пароль</label><input type="password" id="passwordInput" class="form-control" required></div>
+                <button type="submit" class="btn btn-primary w-100" id="loginSubmitBtn">Войти</button>
+            </form>
+            <div class="text-center mt-3"><a href="#" onclick="showPage('registerPage')" style="color:#4a90e2;" id="noAccountLink">Нет аккаунта? Регистрация</a></div>
+            <div class="text-center mt-2"><a href="#" onclick="showPage('mainPage')" class="text-muted small" id="backToSiteLogin">← Вернуться на сайт без входа</a></div>
+        </div></div>
+    </div></div></div>
+</div>
+
+<div id="registerPage" class="page">
+    <div class="container"><div class="row justify-content-center mt-5"><div class="col-md-4">
+        <div class="card shadow"><div class="card-body">
+            <div class="d-flex justify-content-end mb-2">
+                <button class="lang-toggle" onclick="toggleLanguage()" title="Switch language">EN</button>
+            </div>
+            <h3 class="text-center mb-4" id="registerTitle">📝 Регистрация</h3>
+            <div id="registerAlert"></div>
+            <form id="registerForm">
+                <div class="mb-3"><label class="form-label" id="fioLabel">ФИО</label><input type="text" id="fioInput" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label">Email</label><input type="email" id="emailInput" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label" id="regLoginLabel">Логин</label><input type="text" id="regLoginInput" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label" id="regPasswordLabel">Пароль</label><input type="password" id="regPasswordInput" class="form-control" required></div>
+                <button type="submit" class="btn btn-success w-100" id="regSubmitBtn">Зарегистрироваться</button>
+            </form>
+            <div class="text-center mt-3"><a href="#" onclick="showPage('loginPage')" style="color:#4a90e2;" id="hasAccountLink">Уже есть аккаунт? Войти</a></div>
+            <div class="text-center mt-2"><a href="#" onclick="showPage('mainPage')" class="text-muted small" id="backToSiteReg">← Вернуться на сайт без входа</a></div>
+        </div></div>
+    </div></div></div>
+</div>
+
+<div id="mainPage" class="page active">
+    <nav class="navbar navbar-dark"><div class="container">
+        <span class="navbar-brand">✨ Search Studies</span>
+        <div class="d-flex align-items-center">
+            <button class="lang-toggle" onclick="toggleLanguage()" title="Switch language">EN</button>
+            <button class="theme-toggle" onclick="toggleTheme()"><span id="themeIcon">🌙</span></button>
+            <span class="text-white ms-3" id="userFio"></span>
+            <a href="#" onclick="showPage('mapPage')" class="btn btn-light btn-sm ms-2" id="navMapBtn">🧭 Карта</a>
+            <a href="#" onclick="showPage('favoritesPage')" class="btn btn-light btn-sm ms-2" id="navFavBtn">❤️ Избранное <span class="badge-fav" id="favBadge" style="display:none;">0</span></a>
+            <a href="#" onclick="showPage('loginPage')" class="btn btn-primary btn-sm ms-2" id="navAuthBtn">👤 Вход / Регистрация</a>
+            <a href="#" onclick="logout()" class="btn btn-outline-light btn-sm ms-2" id="navLogoutBtn" style="display:none;">Выйти</a>
+        </div>
+    </div></nav>
+    <div class="container mt-4">
+        <h2 class="mb-4" id="mainHeading">🏫 Учебные заведения России</h2>
+        <div class="filter-bar">
+            <div class="row g-2 mb-3">
+                <div class="col-md-4">
+                    <label class="form-label" style="font-size:.85rem;" id="step1Label">📍 Шаг 1: Выберите город</label>
+                    <select id="cityFilter" class="form-select" onchange="onCityChange()"><option value="all">🌍 Все города России</option></select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" style="font-size:.85rem;" id="categoryLabel">🏷️ Классификация</label>
+                    <select id="categoryFilter" class="form-select" onchange="loadInstitutions(true)"><option value="all">Все классификации</option></select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" style="font-size:.85rem;" id="step2Label">🔍 Шаг 2: Поиск по названию</label>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Например: МГУ, Политех, медицинский..." oninput="loadInstitutions(true)">
+                </div>
+            </div>
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <label class="form-label" style="font-size:.85rem;" id="typeLabel">🎓 Тип заведения</label>
+                    <select id="typeFilter" class="form-select" onchange="loadInstitutions(true)">
+                        <option value="all" id="optAllTypes">Все типы</option>
+                        <option value="university" id="optUni">🎓 Университеты / Вузы</option>
+                        <option value="college" id="optCol">🏫 Колледжи</option>
+                    </select>
+                </div>
+                <div class="col-md-6 d-flex align-items-end"><div class="stats-bar w-100" id="statsBar">Загружается...</div></div>
+            </div>
+        </div>
+        <div class="row" id="institutionsGrid"></div>
+        <div id="pagination"></div>
+    </div>
+</div>
+
+<div id="mapPage" class="page">
+    <nav class="navbar navbar-dark"><div class="container">
+        <a href="#" onclick="showPage('mainPage')" class="navbar-brand" id="backLinkMap">← Назад</a>
+        <div class="d-flex align-items-center">
+            <button class="lang-toggle" onclick="toggleLanguage()" title="Switch language">EN</button>
+            <button class="theme-toggle" onclick="toggleTheme()"><span id="themeIcon2">🌙</span></button>
+            <span class="text-white ms-3" id="userFio2"></span>
+            <a href="#" onclick="showPage('favoritesPage')" class="btn btn-light btn-sm ms-2" id="navFavBtn2">❤️ Избранное</a>
+            <a href="#" onclick="showPage('loginPage')" class="btn btn-primary btn-sm ms-2" id="navAuthBtn2">👤 Вход / Регистрация</a>
+            <a href="#" onclick="logout()" class="btn btn-outline-light btn-sm ms-2" id="navLogoutBtn2" style="display:none;">Выйти</a>
+        </div>
+    </div></nav>
+    <div class="container mt-4">
+        <h2 class="mb-4" id="mapHeading">🗺️ Карта учебных заведений России</h2>
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="map-controls">
+                <h5 id="mapSearchTitle">🔍 Поиск на карте</h5>
+                <input type="text" id="mapSearch" class="form-control" placeholder="Город или адрес..." onkeydown="if(event.key==='Enter')searchOnMap()">
+                <button class="btn btn-primary btn-sm w-100 mb-2" onclick="searchOnMap()" id="mapSearchBtn">🔍 Найти</button>
+                <hr>
+                <h5 id="mapFiltersTitle">⚙️ Фильтры</h5>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="showUniversities" checked onchange="updateMapMarkers()">
+                    <label class="form-check-label" for="showUniversities" id="lblShowUni">🎓 Университеты</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="showColleges" checked onchange="updateMapMarkers()">
+                    <label class="form-check-label" for="showColleges" id="lblShowCol">🏫 Колледжи</label>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="showUserMarks" checked onchange="updateMapMarkers()">
+                    <label class="form-check-label" for="showUserMarks" id="lblShowUser">📍 Мои метки</label>
+                </div>
+                <hr>
+                <button class="btn btn-success btn-sm w-100 mb-2" onclick="enableAddMark()" id="btnAddMark">➕ Добавить метку</button>
+                <button class="btn btn-outline-light btn-sm w-100" onclick="buildRoute()" id="btnBuildRoute">🛣️ Построить маршрут</button>
+            </div>
+            <div class="map-legend">
+                <div class="legend-item"><div class="legend-color" style="background:#4a90e2;"></div> <span id="legendUni">Университет</span></div>
+                <div class="legend-item"><div class="legend-color" style="background:#28a745;"></div> <span id="legendCol">Колледж</span></div>
+                <div class="legend-item"><div class="legend-color" style="background:#dc3545;"></div> <span id="legendUser">Ваша метка</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="institutionPage" class="page">
+    <nav class="navbar navbar-dark"><div class="container">
+        <a href="#" onclick="showPage('mainPage')" class="navbar-brand" id="backLinkInst">← Назад</a>
+        <div class="d-flex align-items-center">
+            <button class="lang-toggle" onclick="toggleLanguage()" title="Switch language">EN</button>
+            <button class="theme-toggle" onclick="toggleTheme()"><span id="themeIcon3">🌙</span></button>
+            <span class="text-white ms-3" id="userFio3"></span>
+            <a href="#" onclick="showPage('favoritesPage')" class="btn btn-light btn-sm ms-2" id="navFavBtn3">❤️ Избранное</a>
+            <a href="#" onclick="showPage('loginPage')" class="btn btn-primary btn-sm ms-2" id="navAuthBtn3">👤 Вход / Регистрация</a>
+            <a href="#" onclick="logout()" class="btn btn-outline-light btn-sm ms-2" id="navLogoutBtn3" style="display:none;">Выйти</a>
+        </div>
+    </div></nav>
+    <div class="container mt-4"><div class="row justify-content-center"><div class="col-md-8">
+        <div class="card shadow"><div class="card-body text-center">
+            <div class="icon-huge" id="instIcon"></div>
+            <h2 id="instName"></h2>
+            <p class="text-muted mb-3" id="instCity"></p>
+            <div class="inst-description-box"><p><span>📖</span> <span id="instDesc"></span></p></div>
+            <a id="instWebsiteLink" href="#" target="_blank" class="website-btn mb-2">🌐 Перейти на официальный сайт</a>
+            <div class="website-url" id="instWebsiteUrl"></div>
+            <div class="mt-3"><button id="instFavBtn" class="btn btn-outline-light" onclick="toggleFavorite(currentInstId)">❤️ В избранное</button></div>
+            <hr>
+            <h4 id="instSpecsTitle">Направления подготовки:</h4>
+            <ul class="list-unstyled" id="instSpecs"></ul>
+        </div></div>
+    </div></div></div>
+</div>
+
+<div id="favoritesPage" class="page">
+    <nav class="navbar navbar-dark"><div class="container">
+        <a href="#" onclick="showPage('mainPage')" class="navbar-brand" id="backLinkFav">← Назад</a>
+        <div class="d-flex align-items-center">
+            <button class="lang-toggle" onclick="toggleLanguage()" title="Switch language">EN</button>
+            <button class="theme-toggle" onclick="toggleTheme()"><span id="themeIcon4">🌙</span></button>
+            <span class="text-white ms-3" id="userFio4"></span>
+            <a href="#" onclick="showPage('loginPage')" class="btn btn-primary btn-sm ms-2" id="navAuthBtn4">👤 Вход / Регистрация</a>
+            <a href="#" onclick="logout()" class="btn btn-outline-light btn-sm ms-2" id="navLogoutBtn4" style="display:none;">Выйти</a>
+        </div>
+    </div></nav>
+    <div class="container mt-4">
+        <h2 class="mb-4" id="favHeading">❤️ Моё избранное</h2>
+        <div class="row" id="favoritesGrid"></div>
+    </div>
+</div>
+
+<button class="music-fab" id="musicFab" onclick="toggleMusicPlayer()" title="Музыкальный плеер">🎵</button>
+<div class="music-player-window" id="musicPlayer">
+    <div class="music-header">
+        <span>🎧 Плеер</span>
+        <button class="chat-close" onclick="toggleMusicPlayer()">✕</button>
+    </div>
+    <div class="music-body">
+        <div class="track-title" id="trackTitle">Загрузка...</div>
+        <div class="track-artist" id="trackArtist">Онлайн-аудио</div>
+        <input type="range" class="music-progress" id="musicProgress" value="0" min="0" max="100" oninput="seekTrack(this.value)">
+        <div class="music-times"><span id="curTime">0:00</span><span id="durTime">0:00</span></div>
+        <div class="music-controls">
+            <button class="music-btn" onclick="prevTrack()" title="Предыдущая">⏮</button>
+            <button class="music-btn play-main" id="playPauseBtn" onclick="togglePlay()" title="Пуск / Пауза">▶</button>
+            <button class="music-btn" onclick="nextTrack()" title="Следующая">⏭</button>
+        </div>
+        <div class="track-list" id="trackList"></div>
+        <div class="volume-row">
+            <span>🔊</span>
+            <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.6" oninput="setVolume(this.value)">
+        </div>
+    </div>
+    <audio id="audioEl" preload="none"></audio>
+</div>
+<button class="chat-fab" onclick="toggleChat()" title="Помощник ИИ">🤖<span class="unread-dot" id="chatUnread"></span></button>
+<div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+        <div class="chat-avatar">🤖</div>
+        <div>
+            <div class="chat-title" id="chatTitle">Помощник ИИ</div>
+            <div class="chat-status"><span class="dot"></span> <span id="chatStatus">ИИ онлайн</span></div>
+        </div>
+        <button class="chat-close" onclick="configureAI()" title="Настройки ИИ" style="margin-right:8px;font-size:1.1rem;">⚙️</button>
+        <button class="chat-close" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="quick-chips">
+        <div class="chip" id="chipAll" onclick="askQuick(t('chipAllQuery'))">📋 Все заведения</div>
+        <div class="chip" id="chipApply" onclick="askQuick(t('chipApplyQuery'))">🎓 Как поступить</div>
+        <div class="chip" id="chipMap" onclick="askQuick(t('chipMapQuery'))">🗺️ Карта</div>
+    </div>
+    <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Введите сообщение..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chat-send" onclick="sendChat()">↑</button>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="data.js"></script>
+<script>
+// ==================== ЛОКАЛИЗАЦИЯ (RU / EN) ====================
+let currentLang = localStorage.getItem('lang') || 'ru';
+
+const I18N = {
+    ru: {
+        pageTitle: 'Search Studies — Учебные заведения России',
+        loginTitle: '🔐 Вход в Search Studies',
+        loginLabel: 'Логин',
+        passwordLabel: 'Пароль',
+        loginSubmitBtn: 'Войти',
+        noAccountLink: 'Нет аккаунта? Регистрация',
+        registerTitle: '📝 Регистрация',
+        fioLabel: 'ФИО',
+        regSubmitBtn: 'Зарегистрироваться',
+        hasAccountLink: 'Уже есть аккаунт? Войти',
+        navMapBtn: '🗺️ Карта',
+        navFavBtn: '❤️ Избранное',
+        navLogoutBtn: 'Выйти',
+        backLink: '← Назад',
+        mainHeading: '🏫 Учебные заведения России',
+        step1Label: '📍 Шаг 1: Выберите город',
+        allCities: '🌍 Все города России',
+        step2Label: '🔍 Шаг 2: Поиск по названию',
+        searchPlaceholder: 'Например: МГУ, Политех, медицинский...',
+        typeLabel: '🎓 Тип заведения',
+        optAllTypes: 'Все типы',
+        optUni: '🎓 Университеты / Вузы',
+        optCol: '🏫 Колледжи',
+        categoryLabel: '🏷️ Классификация',
+        allCategories: 'Все классификации',
+        categories: {
+            medical: '⚕️ Медицинский',
+            technical: '⚙️ Технический / Политех',
+            it: '💻 IT и телекоммуникации',
+            economic: '📊 Экономический / Финансовый',
+            pedagogical: '📚 Педагогический',
+            arts: '🎨 Творческий / Искусство и дизайн',
+            aviation_space: '✈️ Авиация и космос',
+            architecture: '🏗️ Архитектурно-строительный',
+            oil_mining: '🛢️ Нефтегазовый / Горный',
+            international: '🌍 Международный / Лингвистический',
+            research: '🏛️ Классический / Научный'
+        },
+        loading: 'Загружается...',
+        nothingFound: 'Ничего не найдено.',
+        moreBtn: 'Подробнее →',
+        stats: (n, city, u, c) => `📊 Найдено: <b>${n}</b> заведений ${city!=='all'?`в городе <b>${translateCity(city)}</b>`:'по всей России'} | 🎓 Вузов: <b>${u}</b> | 🏫 Колледжей: <b>${c}</b>`,
+        prevPage: '← Назад',
+        nextPage: 'Вперёд →',
+        pageInfo: (cur, tot, cnt) => `Стр. <b>${cur}</b> из <b>${tot}</b> (всего: <b>${cnt}</b>)`,
+        mapHeading: '🗺️ Карта учебных заведений России',
+        mapSearchTitle: '🔍 Поиск на карте',
+        mapSearchPlaceholder: 'Город или адрес...',
+        mapSearchBtn: '🔍 Найти',
+        mapFiltersTitle: '⚙️ Фильтры',
+        lblShowUni: '🎓 Университеты',
+        lblShowCol: '🏫 Колледжи',
+        lblShowUser: '📍 Мои метки',
+        btnAddMark: '➕ Добавить метку',
+        btnBuildRoute: '🛣️ Построить маршрут',
+        legendUni: 'Университет',
+        legendCol: 'Колледж',
+        legendUser: 'Ваша метка',
+        instWebsiteBtn: '🌐 Перейти на официальный сайт',
+        instFavAdd: '❤️ В избранное',
+        instFavRemove: '💔 Убрать из избранного',
+        instSpecsTitle: 'Направления подготовки:',
+        favHeading: '❤️ Моё избранное',
+        favEmpty: 'В избранном пока пусто.',
+        chatTitle: 'Помощник ИИ',
+        chatStatus: 'ИИ онлайн',
+        chipAll: '📋 Все заведения',
+        chipAllQuery: 'Какие есть заведения?',
+        chipApply: '🎓 Как поступить',
+        chipApplyQuery: 'Как поступить?',
+        chipMap: '🗺️ Карта',
+        chipMapQuery: 'Показать карту',
+        chatPlaceholder: 'Введите сообщение...',
+        botGreeting: count => `👋 Привет! Я — <b>Помощник ИИ</b>. Знаю всё о ${count} заведениях. Спросите про любое! 🚀`,
+        badLogin: 'Неверный логин или пароль',
+        shortPwd: 'Пароль минимум 4 символа',
+        loginExists: 'Такой логин уже существует',
+        regSuccess: '✅ Регистрация прошла! Теперь войдите.',
+        popupSpecs: 'Направления:',
+        popupSite: '🌐 Официальный сайт',
+        popupUserMark: '📍 Ваша метка',
+        markPrompt: 'Описание метки:',
+        markDefault: 'Моя метка',
+        markAlert: 'Кликните по карте, чтобы поставить метку',
+        notFoundPlace: 'Место не найдено.',
+        searchErr: 'Ошибка поиска: ',
+        routeStart: 'Начальная точка:',
+        routeStartDefault: 'Москва',
+        routeEnd: 'Конечная точка:',
+        routeEndDefault: 'Санкт-Петербург',
+        routeNotFound: 'Не удалось найти одну из точек',
+        errPrefix: 'Ошибка: '
+    },
+    en: {
+        pageTitle: 'Search Studies — Educational Institutions of Russia',
+        loginTitle: '🔐 Sign in to Search Studies',
+        loginLabel: 'Username',
+        passwordLabel: 'Password',
+        loginSubmitBtn: 'Sign in',
+        noAccountLink: "Don't have an account? Sign up",
+        registerTitle: '📝 Registration',
+        fioLabel: 'Full Name',
+        regSubmitBtn: 'Sign up',
+        hasAccountLink: 'Already have an account? Sign in',
+        navMapBtn: '🗺️ Map',
+        navFavBtn: '❤️ Favorites',
+        navLogoutBtn: 'Log out',
+        backLink: '← Back',
+        mainHeading: '🏫 Educational Institutions of Russia',
+        step1Label: '📍 Step 1: Select a city',
+        allCities: '🌍 All cities in Russia',
+        step2Label: '🔍 Step 2: Search by name',
+        searchPlaceholder: 'E.g.: MSU, Polytechnic, Medical...',
+        typeLabel: '🎓 Institution type',
+        optAllTypes: 'All types',
+        optUni: '🎓 Universities',
+        optCol: '🏫 Colleges',
+        categoryLabel: '🏷️ Classification',
+        allCategories: 'All classifications',
+        categories: {
+            medical: '⚕️ Medical',
+            technical: '⚙️ Technical / Polytechnic',
+            it: '💻 IT & Telecom',
+            economic: '📊 Economic / Financial',
+            pedagogical: '📚 Pedagogical',
+            arts: '🎨 Arts & Design',
+            aviation_space: '✈️ Aviation & Space',
+            architecture: '🏗️ Architecture & Construction',
+            oil_mining: '🛢️ Oil, Gas & Mining',
+            international: '🌍 International / Linguistics',
+            research: '🏛️ Classical / Research'
+        },
+        loading: 'Loading...',
+        nothingFound: 'Nothing found.',
+        moreBtn: 'Details →',
+        stats: (n, city, u, c) => `📊 Found: <b>${n}</b> institutions ${city!=='all'?`in <b>${translateCity(city)}</b>`:'across Russia'} | 🎓 Universities: <b>${u}</b> | 🏫 Colleges: <b>${c}</b>`,
+        prevPage: '← Prev',
+        nextPage: 'Next →',
+        pageInfo: (cur, tot, cnt) => `Page <b>${cur}</b> of <b>${tot}</b> (total: <b>${cnt}</b>)`,
+        mapHeading: '🗺️ Map of Educational Institutions in Russia',
+        mapSearchTitle: '🔍 Search on map',
+        mapSearchPlaceholder: 'City or address...',
+        mapSearchBtn: '🔍 Search',
+        mapFiltersTitle: '⚙️ Filters',
+        lblShowUni: '🎓 Universities',
+        lblShowCol: '🏫 Colleges',
+        lblShowUser: '📍 My pins',
+        btnAddMark: '➕ Add pin',
+        btnBuildRoute: '🛣️ Build route',
+        legendUni: 'University',
+        legendCol: 'College',
+        legendUser: 'Your pin',
+        instWebsiteBtn: '🌐 Visit official website',
+        instFavAdd: '❤️ Add to favorites',
+        instFavRemove: '💔 Remove from favorites',
+        instSpecsTitle: 'Fields of study:',
+        favHeading: '❤️ My Favorites',
+        favEmpty: 'Your favorites list is empty.',
+        chatTitle: 'AI Assistant',
+        chatStatus: 'AI online',
+        chipAll: '📋 All institutions',
+        chipAllQuery: 'What institutions are available?',
+        chipApply: '🎓 How to apply',
+        chipApplyQuery: 'How to apply?',
+        chipMap: '🗺️ Map',
+        chipMapQuery: 'Show map',
+        chatPlaceholder: 'Type a message...',
+        botGreeting: count => `👋 Hi! I am your <b>AI Assistant</b>. I know all about ${count} institutions. Ask me about any of them! 🚀`,
+        badLogin: 'Invalid username or password',
+        shortPwd: 'Password must be at least 4 characters',
+        loginExists: 'This username already exists',
+        regSuccess: '✅ Registration successful! Please sign in.',
+        popupSpecs: 'Fields of study:',
+        popupSite: '🌐 Official website',
+        popupUserMark: '📍 Your pin',
+        markPrompt: 'Pin description:',
+        markDefault: 'My pin',
+        markAlert: 'Click on the map to place a pin',
+        notFoundPlace: 'Place not found.',
+        searchErr: 'Search error: ',
+        routeStart: 'Start point:',
+        routeStartDefault: 'Moscow',
+        routeEnd: 'End point:',
+        routeEndDefault: 'Saint Petersburg',
+        routeNotFound: 'Could not find one of the points',
+        errPrefix: 'Error: '
+    }
+};
+
+const CITY_EN = {
+    "Москва": "Moscow",
+    "Санкт-Петербург": "Saint Petersburg",
+    "Казань": "Kazan",
+    "Новосибирск": "Novosibirsk",
+    "Екатеринбург": "Yekaterinburg",
+    "Нижний Новгород": "Nizhny Novgorod",
+    "Ростов-на-Дону": "Rostov-on-Don",
+    "Краснодар": "Krasnodar",
+    "Самара": "Samara",
+    "Уфа": "Ufa",
+    "Челябинск": "Chelyabinsk",
+    "Воронеж": "Voronezh",
+    "Пермь": "Perm",
+    "Волгоград": "Volgograd",
+    "Саратов": "Saratov",
+    "Омск": "Omsk",
+    "Тюмень": "Tyumen",
+    "Томск": "Tomsk",
+    "Калининград": "Kaliningrad",
+    "Владивосток": "Vladivostok",
+    "Красноярск": "Krasnoyarsk",
+    "Иркутск": "Irkutsk",
+    "Астрахань": "Astrakhan",
+    "Белгород": "Belgorod",
+    "Курск": "Kursk",
+    "Тула": "Tula",
+    "Ярославль": "Yaroslavl",
+    "Пенза": "Penza",
+    "Ульяновск": "Ulyanovsk",
+    "Оренбург": "Orenburg",
+    "Махачкала": "Makhachkala",
+    "Ставрополь": "Stavropol",
+    "Кемерово": "Kemerovo",
+    "Барнаул": "Barnaul",
+    "Сочи": "Sochi",
+    "Хабаровск": "Khabarovsk",
+    "Новокузнецк": "Novokuznetsk",
+    "Рязань": "Ryazan",
+    "Набережные Челны": "Naberezhnye Chelny",
+    "Киров": "Kirov",
+    "Чебоксары": "Cheboksary",
+    "Балашиха": "Balashikha",
+    "Липецк": "Lipetsk",
+    "Иваново": "Ivanovo",
+    "Брянск": "Bryansk",
+    "Тверь": "Tver",
+    "Магнитогорск": "Magnitogorsk",
+    "Нижний Тагил": "Nizhny Tagil",
+    "Архангельск": "Arkhangelsk",
+    "Чита": "Chita",
+    "Калуга": "Kaluga",
+    "Смоленск": "Smolensk",
+    "Волжский": "Volzhsky",
+    "Якутск": "Yakutsk",
+    "Саранск": "Saransk",
+    "Череповец": "Cherepovets",
+    "Курган": "Kurgan",
+    "Вологда": "Vologda",
+    "Орёл": "Oryol",
+    "Владикавказ": "Vladikavkaz",
+    "Грозный": "Grozny",
+    "Мурманск": "Murmansk",
+    "Тамбов": "Tambov",
+    "Петрозаводск": "Petrozavodsk",
+    "Нижневартовск": "Nizhnevartovsk",
+    "Кострома": "Kostroma",
+    "Новороссийск": "Novorossiysk",
+    "Йошкар-Ола": "Yoshkar-Ola",
+    "Химки": "Khimki",
+    "Сыктывкар": "Syktyvkar",
+    "Нальчик": "Nalchik",
+    "Стерлитамак": "Sterlitamak",
+    "Дзержинск": "Dzerzhinsk",
+    "Братск": "Bratsk",
+    "Орск": "Orsk",
+    "Ангарск": "Angarsk",
+    "Сургут": "Surgut",
+    "Тольятти": "Tolyatti",
+    "Ижевск": "Izhevsk",
+    "Улан-Удэ": "Ulan-Ude",
+    "Благовещенск": "Blagoveshchensk",
+    "Псков": "Pskov",
+    "Великий Новгород": "Veliky Novgorod"
+};
+
+function t(key) {
+    return I18N[currentLang][key] ?? I18N.ru[key] ?? key;
+}
+
+function translateCity(city) {
+    if (currentLang === 'en' && CITY_EN[city]) return CITY_EN[city];
+    return city;
+}
+
+function toggleLanguage() {
+    currentLang = currentLang === 'ru' ? 'en' : 'ru';
+    localStorage.setItem('lang', currentLang);
+    applyLanguage();
+}
+
+function applyLanguage() {
+    document.documentElement.lang = currentLang;
+    document.title = t('pageTitle');
+
+    // Обновляем текст на всех кнопках смены языка
+    document.querySelectorAll('.lang-toggle').forEach(btn => {
+        btn.textContent = currentLang === 'ru' ? 'EN' : 'RU';
+        btn.title = currentLang === 'ru' ? 'Switch to English' : 'Переключить на русский';
+    });
+
+    // Логин / Регистрация
+    document.getElementById('loginTitle').textContent = t('loginTitle');
+    document.getElementById('loginLabel').textContent = t('loginLabel');
+    document.getElementById('passwordLabel').textContent = t('passwordLabel');
+    document.getElementById('loginSubmitBtn').textContent = t('loginSubmitBtn');
+    document.getElementById('noAccountLink').textContent = t('noAccountLink');
+
+    document.getElementById('registerTitle').textContent = t('registerTitle');
+    document.getElementById('fioLabel').textContent = t('fioLabel');
+    document.getElementById('regLoginLabel').textContent = t('loginLabel');
+    document.getElementById('regPasswordLabel').textContent = t('passwordLabel');
+    document.getElementById('regSubmitBtn').textContent = t('regSubmitBtn');
+    document.getElementById('hasAccountLink').textContent = t('hasAccountLink');
+
+    // Навигация
+    document.getElementById('navMapBtn').textContent = t('navMapBtn');
+    const favCount = getFavorites().length;
+    document.getElementById('navFavBtn').innerHTML = `${t('navFavBtn')} <span class="badge-fav" id="favBadge" style="display:${favCount>0?'inline-block':'none'};">${favCount}</span>`;
+    ['navFavBtn2', 'navFavBtn3'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t('navFavBtn');
+    });
+    ['navLogoutBtn', 'navLogoutBtn2', 'navLogoutBtn3', 'navLogoutBtn4'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t('navLogoutBtn');
+    });
+    ['backLinkMap', 'backLinkInst', 'backLinkFav'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t('backLink');
+    });
+
+    // Главная страница
+    document.getElementById('mainHeading').textContent = t('mainHeading');
+    document.getElementById('step1Label').textContent = t('step1Label');
+    document.getElementById('step2Label').textContent = t('step2Label');
+    document.getElementById('searchInput').placeholder = t('searchPlaceholder');
+    document.getElementById('typeLabel').textContent = t('typeLabel');
+    document.getElementById('optAllTypes').textContent = t('optAllTypes');
+    document.getElementById('optUni').textContent = t('optUni');
+    document.getElementById('optCol').textContent = t('optCol');
+
+    // Карта
+    document.getElementById('mapHeading').textContent = t('mapHeading');
+    document.getElementById('mapSearchTitle').textContent = t('mapSearchTitle');
+    document.getElementById('mapSearch').placeholder = t('mapSearchPlaceholder');
+    document.getElementById('mapSearchBtn').textContent = t('mapSearchBtn');
+    document.getElementById('mapFiltersTitle').textContent = t('mapFiltersTitle');
+    document.getElementById('lblShowUni').textContent = t('lblShowUni');
+    document.getElementById('lblShowCol').textContent = t('lblShowCol');
+    document.getElementById('lblShowUser').textContent = t('lblShowUser');
+    document.getElementById('btnAddMark').textContent = t('btnAddMark');
+    document.getElementById('btnBuildRoute').textContent = t('btnBuildRoute');
+    document.getElementById('legendUni').textContent = t('legendUni');
+    document.getElementById('legendCol').textContent = t('legendCol');
+    document.getElementById('legendUser').textContent = t('legendUser');
+
+    // Карточка заведения и избранное
+    document.getElementById('instWebsiteLink').textContent = t('instWebsiteBtn');
+    document.getElementById('instSpecsTitle').textContent = t('instSpecsTitle');
+    document.getElementById('favHeading').textContent = t('favHeading');
+
+    // Чат ИИ
+    document.getElementById('chatTitle').textContent = t('chatTitle');
+    document.getElementById('chatStatus').textContent = t('chatStatus');
+    document.getElementById('chipAll').textContent = t('chipAll');
+    document.getElementById('chipApply').textContent = t('chipApply');
+    document.getElementById('chipMap').textContent = t('chipMap');
+    document.getElementById('chatInput').placeholder = t('chatPlaceholder');
+
+    // Перезаполняем динамические списки
+    const selectedCity = document.getElementById('cityFilter').value || 'all';
+    populateCityFilter();
+    document.getElementById('cityFilter').value = selectedCity;
+
+    document.getElementById('categoryLabel').textContent = t('categoryLabel');
+    populateCategoryFilter();
+
+    if (getCurrentUser()) {
+        if (document.getElementById('mainPage').classList.contains('active')) loadInstitutions(false);
+        if (document.getElementById('favoritesPage').classList.contains('active')) loadFavorites();
+        if (document.getElementById('institutionPage').classList.contains('active') && currentInstId) openInstitution(currentInstId);
+    }
+    if (markersCluster) updateMapMarkers();
+}
+
+// Данные вынесены в institutions.json и cities.json.
+// При открытии через HTTP-сервер загружаются автоматически через fetch().
+let INSTITUTIONS = [];
+let CITIES = [];
+
+// ==================== ПАГИНАЦИЯ ====================
+let currentPage = 1;
+const PAGE_SIZE = 30;
+let lastFilteredItems = [];
+
+function renderPage(items) {
+    const grid = document.getElementById('institutionsGrid');
+    const pager = document.getElementById('pagination');
+    if (!grid) return;
+
+    if (!items.length) {
+        grid.innerHTML = `<div class="col-12"><div class="alert alert-info">${t('nothingFound')}</div></div>`;
+        if (pager) pager.innerHTML = '';
+        return;
+    }
+
+    const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const pageItems = items.slice(start, start + PAGE_SIZE);
+
+    grid.innerHTML = pageItems.map(cardHTML).join('');
+
+    if (pager) {
+        if (totalPages <= 1) {
+            pager.innerHTML = '';
+        } else {
+            pager.innerHTML = `
+                <div class="pagination-bar">
+                    <button class="btn btn-outline-light btn-sm" ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})">${t('prevPage')}</button>
+                    <span class="pagination-info">${t('pageInfo')(currentPage, totalPages, items.length)}</span>
+                    <button class="btn btn-outline-light btn-sm" ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})">${t('nextPage')}</button>
+                </div>
+            `;
+        }
+    }
+}
+
+function changePage(page) {
+    currentPage = page;
+    renderPage(lastFilteredItems);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function loadExternalData() {
+    try {
+        const [instRes, cityRes] = await Promise.all([
+            fetch('institutions.json'),
+            fetch('cities.json')
+        ]);
+        if (instRes.ok) {
+            INSTITUTIONS = await instRes.json();
+        }
+        if (cityRes.ok) {
+            CITIES = await cityRes.json();
+            CITIES.forEach(c => {
+                if (c.ru && c.en && !CITY_EN[c.ru]) CITY_EN[c.ru] = c.en;
+            });
+        }
+    } catch (err) {
+        console.warn('Не удалось загрузить внешние JSON (откройте сайт через локальный сервер):', err);
+    }
+    const cached = localStorage.getItem('institutions');
+    if (INSTITUTIONS.length === 0 && cached) {
+        try { INSTITUTIONS = JSON.parse(cached); } catch (e) {}
+    }
+    if (INSTITUTIONS.length > 0 && INSTITUTIONS.length <= 2000) {
+        try { localStorage.setItem('institutions', JSON.stringify(INSTITUTIONS)); } catch (e) {}
+    }
+}
+
+// ==================== СНЕГ ====================
+function createSnow(){
+    const c=document.getElementById('snowContainer');c.innerHTML='';
+    const f=['❄','❅','❆','•','∗'];
+    for(let i=0;i<80;i++){
+        const s=document.createElement('div');s.className='snowflake';
+        s.textContent=f[Math.floor(Math.random()*f.length)];
+        s.style.left=Math.random()*100+'vw';
+        s.style.fontSize=(Math.random()*1.2+.4)+'em';
+        s.style.opacity=Math.random()*.7+.3;
+        s.style.animationDuration=(Math.random()*8+5)+'s';
+        s.style.animationDelay=(Math.random()*10)+'s';
+        c.appendChild(s);
+    }
+}
+createSnow();
+
+// ==================== ИНИЦИАЛИЗАЦИЯ ====================
+let myMap = null;
+let markersCluster = null;
+let userMarks = [];
+let addMarkMode = false;
+let routeLayer = null;
+let currentTileLayer = null;
+let layerControl = null;
+
+const TILE_LAYERS = {
+    osmde: { name: '🗺️ Обычная (OSM DE)', url: 'https://tile.openstreetmap.de/{z}/{x}/{y}.png', attr: '© OpenStreetMap DE' },
+    osmfr: { name: '🌫️ Светлая (OSM FR)', url: 'https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', attr: '© OpenStreetMap France' },
+    opentopomap: { name: '🏔️ Рельеф (OpenTopo)', url: 'https://tile.opentopomap.org/{z}/{x}/{y}.png', attr: '© OpenTopoMap' },
+    esri: { name: '🌍 Спутник (Esri)', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attr: '© Esri' },
+    esriStreet: { name: '🛣️ Улицы (Esri)', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', attr: '© Esri' }
+};
+
+async function initData(){
+    if(!localStorage.getItem('users')) {
+        const seedUsers = Array.isArray(window.USERS_DATA) ? window.USERS_DATA : [];
+        localStorage.setItem('users', JSON.stringify(seedUsers));
+    }
+    if(!localStorage.getItem('userMarks'))localStorage.setItem('userMarks','[]');
+    else userMarks = JSON.parse(localStorage.getItem('userMarks'));
+    const theme=localStorage.getItem('theme')||'dark';
+    document.documentElement.setAttribute('data-theme',theme);
+    updateThemeIcons();
+    await loadExternalData();
+    applyLanguage();
+}
+function populateCityFilter(){
+    const instCities = INSTITUTIONS.map(i=>i.city);
+    const extraCities = CITIES.length ? CITIES.map(c=>c.ru) : Object.keys(CITY_EN);
+    const cities = [...new Set([...instCities, ...extraCities])].sort((a, b) => translateCity(a).localeCompare(translateCity(b), currentLang));
+    const select = document.getElementById('cityFilter');
+    select.innerHTML = `<option value="all">${t('allCities')}</option>`;
+    const cityCounts = {};
+    INSTITUTIONS.forEach(i => { cityCounts[i.city] = (cityCounts[i.city] || 0) + 1; });
+    cities.forEach(city=>{
+        const count = cityCounts[city] || 0;
+        const opt = document.createElement('option');
+        opt.value = city;
+        opt.textContent = count > 0 ? `${translateCity(city)} (${count})` : translateCity(city);
+        select.appendChild(opt);
+    });
+}
+function getInstitutionCategory(inst) {
+    const specs = Array.isArray(inst.specialties) ? inst.specialties.join(' ') : '';
+    const text = `${inst.name || ''} ${inst.description || ''} ${specs}`.toLowerCase();
+
+    if (/медицин|сеченов|кгму|угму|кубгму|самгму|лечебное дело|педиатрия|стоматология|фармация|сестринское/.test(text)) {
+        return 'medical';
+    }
+    if (/авиацион|маи|каи|авиастроение|ракетостроение|аэрокосмич/.test(text)) {
+        return 'aviation_space';
+    }
+    if (/нефтегаз|губкин|угнту|тюмгнгу|горный|уггу|металлург/.test(text)) {
+        return 'oil_mining';
+    }
+    if (/архитектур|строител|мгсу|спбгасу|кгасу|ннгасу|градостроительство/.test(text)) {
+        return 'architecture';
+    }
+    if (/консерватор|гитис|вгик|строганов|суриков|художеств|кино|театр|дизайн|живопись|скульптура/.test(text)) {
+        return 'arts';
+    }
+    if (/мгимо|рудн|лингвист|мглу|перевод|дипломат|международные отношения/.test(text)) {
+        return 'international';
+    }
+    if (/педагогич|мгпу|герцен|дошкольное|начальных классах/.test(text)) {
+        return 'pedagogical';
+    }
+    if (/итмо|мирэа|сибгути|лэти|телекоммуникац|кибербезопасн|программная инженерия/.test(text)) {
+        return 'it';
+    }
+    if (/вшэ|финансовый|рэу|плеханов|спбгэу|нгуэу|ургэу|ринх|экономич/.test(text)) {
+        return 'economic';
+    }
+    if (/бауман|политех|технический|технологический|мифи|мисис|мэи|кгэу|нгту|дгту|кубгту|самгту|юургу|вгту|пнипу|волггту|сгту|омгту|тпу|тулгу/.test(text)) {
+        return 'technical';
+    }
+    return 'research';
+}
+
+function populateCategoryFilter() {
+    const select = document.getElementById('categoryFilter');
+    if (!select) return;
+    const current = select.value || 'all';
+    const cats = I18N[currentLang].categories;
+    const catCounts = {};
+    INSTITUTIONS.forEach(i => {
+        const k = getInstitutionCategory(i);
+        catCounts[k] = (catCounts[k] || 0) + 1;
+    });
+
+    select.innerHTML = `<option value="all">${t('allCategories')}</option>`;
+    Object.keys(cats).forEach(key => {
+        const count = catCounts[key] || 0;
+        if (count > 0) {
+            const opt = document.createElement('option');
+            opt.value = key;
+            opt.textContent = `${cats[key]} (${count})`;
+            select.appendChild(opt);
+        }
+    });
+    select.value = current;
+}
+
+function onCityChange(){document.getElementById('searchInput').value='';loadInstitutions(true);}
+
+// ==================== КАРТА ====================
+function initMap(){
+    if (myMap) { setTimeout(()=>myMap.invalidateSize(), 100); return; }
+    myMap = L.map('map').setView([60, 90], 3);
+    const theme = document.documentElement.getAttribute('data-theme');
+    setTileLayer(theme === 'dark' ? 'opentopomap' : 'osmde');
+    buildLayerControl();
+    markersCluster = L.markerClusterGroup({maxClusterRadius: 50, spiderfyOnMaxZoom: true, chunkedLoading: true});
+    myMap.addLayer(markersCluster);
+    updateMapMarkers();
+    myMap.on('click', function(e) {
+        if (addMarkMode) {
+            const desc = prompt(t('markPrompt'), t('markDefault'));
+            if (desc !== null) {
+                userMarks.push({coords: [e.latlng.lat, e.latlng.lng], description: desc, timestamp: Date.now()});
+                localStorage.setItem('userMarks', JSON.stringify(userMarks));
+                updateMapMarkers();
+            }
+            addMarkMode = false;
+            myMap.getContainer().style.cursor = '';
+        }
+    });
+}
+
+function buildLayerControl(){
+    if (layerControl) myMap.removeControl(layerControl);
+    const layers = {};
+    for (const key in TILE_LAYERS) {
+        layers[TILE_LAYERS[key].name] = L.tileLayer(TILE_LAYERS[key].url, {
+            attribution: TILE_LAYERS[key].attr,
+            maxZoom: 19
+        });
+    }
+    layerControl = L.control.layers(layers, null, {position: 'topright'}).addTo(myMap);
+}
+
+function setTileLayer(key){
+    const cfg = TILE_LAYERS[key];
+    if (currentTileLayer) myMap.removeLayer(currentTileLayer);
+    currentTileLayer = L.tileLayer(cfg.url, {attribution: cfg.attr, maxZoom: 19}).addTo(myMap);
+}
+
+function updateMapMarkers(){
+    if (!markersCluster) return;
+    markersCluster.clearLayers();
+    const showUniv = document.getElementById('showUniversities').checked;
+    const showColl = document.getElementById('showColleges').checked;
+    const showUser = document.getElementById('showUserMarks').checked;
+    const markers = [];
+    INSTITUTIONS.forEach(inst => {
+        if (!inst.coords) return;
+        if (inst.type === 'university' && !showUniv) return;
+        if (inst.type === 'college' && !showColl) return;
+        const color = inst.type === 'university' ? '#4a90e2' : '#28a745';
+        const icon = L.divIcon({
+            className: 'custom-marker',
+            html: `<div style="background:${color};width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:14px;">${inst.icon || '🎓'}</div>`,
+            iconSize: [28, 28], iconAnchor: [14, 14]
+        });
+        const specs = Array.isArray(inst.specialties) ? inst.specialties.join(', ') : '';
+        const siteLink = inst.website ? `<br><br><a href="${inst.website}" target="_blank">${t('popupSite')}</a>` : '';
+        const marker = L.marker(inst.coords, {icon: icon});
+        marker.bindPopup(`<b>${inst.icon || '🎓'} ${inst.name}</b><br>📍 ${translateCity(inst.city)}<br><i>${inst.description || ''}</i>${specs ? `<br><br><b>${t('popupSpecs')}</b><br>${specs}` : ''}${siteLink}`);
+        markers.push(marker);
+    });
+    if (showUser) {
+        userMarks.forEach(mark => {
+            const icon = L.divIcon({
+                className: 'custom-marker',
+                html: `<div style="background:#dc3545;width:24px;height:24px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);"></div>`,
+                iconSize: [24, 24], iconAnchor: [12, 12]
+            });
+            const marker = L.marker(mark.coords, {icon: icon});
+            marker.bindPopup(`<b>${t('popupUserMark')}</b><br>${mark.description}`);
+            markers.push(marker);
+        });
+    }
+    markersCluster.addLayers(markers);
+}
+
+function searchOnMap(){
+    const query = document.getElementById('mapSearch').value.trim();
+    if (!query) return;
+    fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=1&lang=${currentLang}`)
+        .then(r => r.json())
+        .then(data => {
+            if (data.features && data.features.length > 0) {
+                const [lon, lat] = data.features[0].geometry.coordinates;
+                const name = data.features[0].properties.name || query;
+                myMap.setView([lat, lon], 13);
+                L.marker([lat, lon]).addTo(myMap).bindPopup(`<b>🔍 ${name}</b>`).openPopup();
+            } else alert(t('notFoundPlace'));
+        })
+        .catch(err => alert(t('searchErr') + err.message));
+}
+
+function enableAddMark(){
+    addMarkMode = true;
+    myMap.getContainer().style.cursor = 'crosshair';
+    alert(t('markAlert'));
+}
+
+function geocode(q){
+    return fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=1&lang=${currentLang}`)
+        .then(r=>r.json())
+        .then(d=> d.features && d.features[0] ? d.features[0].geometry.coordinates.reverse() : null);
+}
+
+function buildRoute(){
+    const start = prompt(t('routeStart'), t('routeStartDefault'));
+    if (!start) return;
+    const end = prompt(t('routeEnd'), t('routeEndDefault'));
+    if (!end) return;
+    Promise.all([geocode(start), geocode(end)]).then(([s, e]) => {
+        if (s && e) {
+            if (routeLayer) myMap.removeLayer(routeLayer);
+            routeLayer = L.polyline([s, e], {color:'#4a90e2', weight:4, opacity:.8}).addTo(myMap);
+            myMap.fitBounds(routeLayer.getBounds(), {padding:[50,50]});
+            L.marker(s).addTo(myMap).bindPopup(`<b>🚩 ${start}</b>`).openPopup();
+            L.marker(e).addTo(myMap).bindPopup(`<b>🏁 ${end}</b>`);
+        } else alert(t('routeNotFound'));
+    }).catch(err => alert(t('errPrefix') + err.message));
+}
+
+// ==================== ТЕМА ====================
+function toggleTheme(){
+    const cur=document.documentElement.getAttribute('data-theme');
+    const nt=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',nt);
+    localStorage.setItem('theme',nt);updateThemeIcons();
+    if (myMap) setTileLayer(nt === 'dark' ? 'opentopomap' : 'osmde');
+}
+function updateThemeIcons(){
+    const icon=document.documentElement.getAttribute('data-theme')==='dark'?'☀️':'🌙';
+    ['themeIcon','themeIcon2','themeIcon3','themeIcon4'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=icon;});
+}
+
+// ==================== УТИЛИТЫ ====================
+function showPage(pageId){
+    const user=getCurrentUser();
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    if(pageId==='mainPage')loadInstitutions(false);
+    if(pageId==='mapPage'){setTimeout(()=>{initMap();if(myMap)myMap.invalidateSize();},100);}
+    if(pageId==='favoritesPage')loadFavorites();
+    updateUserInfo(user);
+    window.scrollTo(0,0);
+}
+function showAlert(id,msg,type='danger'){
+    const c=document.getElementById(id);c.innerHTML=`<div class="alert alert-${type}">${msg}</div>`;
+    setTimeout(()=>c.innerHTML='',4000);
+}
+function getUsers(){
+    const stored = JSON.parse(localStorage.getItem('users') || '[]');
+    if (Array.isArray(window.USERS_DATA) && window.USERS_DATA.length > 0) {
+        const map = new Map();
+        window.USERS_DATA.forEach(u => map.set(u.login, u));
+        stored.forEach(u => map.set(u.login, u));
+        return Array.from(map.values());
+    }
+    return stored;
+}
+function saveUsers(users){
+    localStorage.setItem('users', JSON.stringify(users));
+    window.USERS_DATA = users;
+}
+function downloadDataJS(){
+    const users = getUsers();
+    const content = `// Файл базы пользователей Search Studies
+window.USERS_DATA = ${JSON.stringify(users, null, 2)};
+`;
+    const blob = new Blob([content], {type: 'application/javascript;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'data.js';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+}
+function getCurrentUser(){
+    const uid=sessionStorage.getItem('currentUserId');if(!uid)return null;
+    return getUsers().find(u=>u.id==uid);
+}
+function hashPassword(p){return btoa(p);}
+function updateUserInfo(user){
+    const html = user ? `👤 ${user.fio}` : '';
+    ['userFio','userFio2','userFio3','userFio4'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML=html;});
+    ['navAuthBtn','navAuthBtn2','navAuthBtn3','navAuthBtn4'].forEach(id=>{
+        const e=document.getElementById(id);
+        if(e) e.style.display = user ? 'none' : 'inline-block';
+    });
+    ['navLogoutBtn','navLogoutBtn2','navLogoutBtn3','navLogoutBtn4'].forEach(id=>{
+        const e=document.getElementById(id);
+        if(e) e.style.display = user ? 'inline-block' : 'none';
+    });
+    updateFavBadge();
+}
+function getFavorites(){const u=getCurrentUser();return u?(u.favorites||[]):[];}
+function isFavorite(id){return getFavorites().includes(id);}
+function toggleFavorite(id){
+    const users=getUsers();
+    const u=users.find(x=>x.id==sessionStorage.getItem('currentUserId'));
+    if(!u){ showPage('loginPage'); return; }
+    u.favorites=u.favorites||[];
+    if(u.favorites.includes(id))u.favorites=u.favorites.filter(x=>x!==id);
+    else u.favorites.push(id);
+    saveUsers(users);
+    updateFavBadge();
+    if(document.getElementById('mainPage').classList.contains('active'))renderPage(lastFilteredItems);
+    if(document.getElementById('favoritesPage').classList.contains('active'))loadFavorites();
+    if(document.getElementById('institutionPage').classList.contains('active'))updateInstFavBtn();
+}
+function updateFavBadge(){
+    const b=document.getElementById('favBadge');if(!b)return;
+    const n=getFavorites().length;
+    if(n>0){b.textContent=n;b.style.display='inline-block';}else{b.style.display='none';}
+}
+function updateInstFavBtn(){
+    const btn=document.getElementById('instFavBtn');
+    if(isFavorite(currentInstId)){btn.innerHTML=t('instFavRemove');btn.classList.remove('btn-outline-light');btn.classList.add('btn-outline-danger');}
+    else{btn.innerHTML=t('instFavAdd');btn.classList.add('btn-outline-light');btn.classList.remove('btn-outline-danger');}
+}
+
+document.getElementById('loginForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const login=document.getElementById('loginInput').value.trim();
+    const pwd=document.getElementById('passwordInput').value;
+    const u=getUsers().find(x=>x.login===login&&x.password===hashPassword(pwd));
+    if(u){sessionStorage.setItem('currentUserId',u.id);this.reset();showPage('mainPage');}
+    else showAlert('loginAlert',t('badLogin'));
+});
+document.getElementById('registerForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const fio=document.getElementById('fioInput').value.trim();
+    const email=document.getElementById('emailInput').value.trim();
+    const login=document.getElementById('regLoginInput').value.trim();
+    const pwd=document.getElementById('regPasswordInput').value;
+    if(pwd.length<4){showAlert('registerAlert',t('shortPwd'));return;}
+    const users=getUsers();
+    if(users.find(u=>u.login===login)){showAlert('registerAlert',t('loginExists'));return;}
+    users.push({id:Date.now(),fio,email,login,password:hashPassword(pwd),favorites:[]});
+    saveUsers(users);
+    downloadDataJS();
+    showAlert('registerAlert',t('regSuccess') + ' Файл data.js скачан — замените его в папке сайта.','success');
+    setTimeout(()=>showPage('loginPage'),1500);
+});
+function logout(){sessionStorage.removeItem('currentUserId');updateUserInfo(null);showPage('mainPage');}
+
+let currentInstId=null;
+function cardHTML(inst){
+    const site = inst.website || '';
+    const domain = site ? site.replace(/^https?:\/\//,'').replace(/\/$/,'') : '';
+    const fav=isFavorite(inst.id);
+    const desc = inst.description || '';
+    return `<div class="col-md-4 mb-4">
+        <div class="card card-inst h-100 shadow-sm" onclick="openInstitution(${inst.id})">
+            <button class="fav-btn ${fav?'active':''}" onclick="event.stopPropagation();toggleFavorite(${inst.id})">${fav?'❤️':'🤍'}</button>
+            ${site ? `<a href="${site}" target="_blank" class="site-link" onclick="event.stopPropagation()">🌐 ${domain}</a>` : ''}
+            <div class="card-body text-center pt-4">
+                <div class="icon-large">${inst.icon || '🎓'}</div>
+                <h5 class="card-title">${inst.name}</h5>
+                <p class="text-muted small mb-2">📍 ${translateCity(inst.city)}</p>
+                <p class="card-text text-muted" style="font-size:.88rem;line-height:1.4;">${desc.substring(0,90)}${desc.length>90?'...':''}</p>
+                <button class="btn btn-primary">${t('moreBtn')}</button>
+            </div>
+        </div></div>`;
+}
+function loadInstitutions(resetPage=true){
+    if(resetPage) currentPage = 1;
+    const city=document.getElementById('cityFilter').value;
+    const category=document.getElementById('categoryFilter').value;
+    const search=(document.getElementById('searchInput').value||'').toLowerCase();
+    const type=document.getElementById('typeFilter').value;
+    const filtered=INSTITUTIONS.filter(i=>{
+        const matchCity=city==='all'||i.city===city;
+        const matchCategory=category==='all'||getInstitutionCategory(i)===category;
+        const matchSearch=!search||(i.name||'').toLowerCase().includes(search)||(i.description||'').toLowerCase().includes(search)||translateCity(i.city).toLowerCase().includes(search);
+        const matchType=type==='all'||i.type===type;
+        return matchCity&&matchCategory&&matchSearch&&matchType;
+    });
+    lastFilteredItems = filtered;
+    const unis=filtered.filter(i=>i.type==='university').length;
+    const cols=filtered.filter(i=>i.type==='college').length;
+    document.getElementById('statsBar').innerHTML=t('stats')(filtered.length, city, unis, cols);
+    renderPage(filtered);
+}
+function openInstitution(id){
+    currentInstId=id;
+    const inst=INSTITUTIONS.find(i=>i.id===id);
+    if(!inst) return;
+    document.getElementById('instIcon').textContent=inst.icon || '🎓';
+    document.getElementById('instName').textContent=inst.name;
+    document.getElementById('instCity').textContent='📍 '+translateCity(inst.city);
+    document.getElementById('instDesc').textContent=inst.description || '';
+    const linkEl = document.getElementById('instWebsiteLink');
+    const urlEl = document.getElementById('instWebsiteUrl');
+    if (inst.website) {
+        linkEl.style.display = 'inline-flex';
+        linkEl.href = inst.website;
+        urlEl.textContent = '🔗 ' + inst.website.replace(/^https?:\/\//,'');
+    } else {
+        linkEl.style.display = 'none';
+        urlEl.textContent = '';
+    }
+    const specs = Array.isArray(inst.specialties) ? inst.specialties : [];
+    document.getElementById('instSpecs').innerHTML=specs.length ? specs.map(s=>`<li>✓ ${s}</li>`).join('') : `<li class="text-muted">—</li>`;
+    updateInstFavBtn();
+    showPage('institutionPage');
+}
+function loadFavorites(){
+    if(!getCurrentUser()){
+        document.getElementById('favoritesGrid').innerHTML = `<div class="col-12"><div class="alert alert-info">Войдите или зарегистрируйтесь, чтобы сохранять избранные заведения. <a href="#" onclick="showPage('loginPage')" class="alert-link">Вход / Регистрация</a></div></div>`;
+        return;
+    }
+    const favs=getFavorites();
+    const list=INSTITUTIONS.filter(i=>favs.includes(i.id));
+    const grid=document.getElementById('favoritesGrid');
+    grid.innerHTML=list.length?list.map(cardHTML).join(''):`<div class="col-12"><div class="alert alert-info">${t('favEmpty')}</div></div>`;
+}
+
+// ==================== ИИ-ПОМОЩНИК (ChatGPT / Alice AI LLM + локальный фолбэк) ====================
+let chatOpen = false, chatHistory = [];
+let aiMessages = []; // история диалога в формате {role, content}
+
+const AI_PRESETS = {
+    yandex: {
+        name: 'Alice AI LLM (Yandex AI Studio)',
+        endpoint: 'https://llm.api.cloud.yandex.net/v1/chat/completions',
+        model: 'gpt://<ВАШ_FOLDER_ID>/aliceai-llm' // или aliceai-llm-flash / yandexgpt-5.1
+    },
+    openai: {
+        name: 'ChatGPT (OpenAI)',
+        endpoint: 'https://api.openai.com/v1/chat/completions',
+        model: 'gpt-4o-mini' // или актуальная модель из вашего кабинета OpenAI
+    }
+};
+
+function getAIConfig() {
+    return {
+        provider: localStorage.getItem('ai_provider') || 'local', // 'local' | 'yandex' | 'openai' | 'custom'
+        apiKey: localStorage.getItem('ai_api_key') || '',
+        endpoint: localStorage.getItem('ai_endpoint') || AI_PRESETS.yandex.endpoint,
+        model: localStorage.getItem('ai_model') || AI_PRESETS.yandex.model
+    };
+}
+
+function configureAI() {
+    const cfg = getAIConfig();
+    const provider = prompt(
+        'Выберите режим ИИ:\n' +
+        '• local — встроенный бот (без ключа)\n' +
+        '• yandex — Alice AI LLM (Yandex AI Studio)\n' +
+        '• openai — ChatGPT (OpenAI)\n' +
+        '• custom — свой OpenAI-совместимый прокси/сервер',
+        cfg.provider
+    );
+    if (!provider) return;
+    const p = provider.trim().toLowerCase();
+    localStorage.setItem('ai_provider', p);
+
+    if (p === 'local') {
+        updateChatStatus();
+        addMsg('ℹ️ Включён встроенный локальный помощник.', 'bot');
+        return;
+    }
+
+    const preset = AI_PRESETS[p] || cfg;
+    const endpoint = prompt('URL эндпоинта (OpenAI-совместимый):', p === 'custom' ? cfg.endpoint : preset.endpoint);
+    const model = prompt('ID модели:', p === 'custom' ? cfg.model : preset.model);
+    const apiKey = prompt('API-ключ (хранится только в вашем браузере):', cfg.apiKey);
+
+    if (endpoint) localStorage.setItem('ai_endpoint', endpoint.trim());
+    if (model) localStorage.setItem('ai_model', model.trim());
+    if (apiKey !== null) localStorage.setItem('ai_api_key', apiKey.trim());
+
+    updateChatStatus();
+    addMsg(`✅ Настроен режим: <b>${escapeHTML(p)}</b> (${escapeHTML(model || '')}).`, 'bot');
+}
+
+function updateChatStatus() {
+    const cfg = getAIConfig();
+    const el = document.getElementById('chatStatus');
+    if (!el) return;
+    if (cfg.provider === 'local' || !cfg.apiKey) {
+        el.textContent = currentLang === 'en' ? 'Local mode' : 'Локальный режим';
+    } else if (cfg.provider === 'yandex') {
+        el.textContent = 'Alice AI LLM онлайн';
+    } else if (cfg.provider === 'openai') {
+        el.textContent = 'ChatGPT онлайн';
+    } else {
+        el.textContent = 'AI API онлайн';
+    }
+}
+
+function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function formatBotText(text) {
+    return escapeHTML(text)
+        .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
+        .replace(/\n/g, '<br>');
+}
+
+function buildSystemPrompt() {
+    const total = INSTITUTIONS.length;
+    const citiesCount = [...new Set(INSTITUTIONS.map(i => i.city))].length;
+    const sample = INSTITUTIONS.slice(0, 25).map(i => `${i.name} (${i.city})`).join('; ');
+    return currentLang === 'en'
+        ? `You are the AI Assistant of the "Search Studies" web catalog of educational institutions in Russia. The catalog currently has ${total} institutions across ${citiesCount} cities. Examples: ${sample}. Answer concisely, helpfully, and in English.`
+        : `Ты — ИИ-помощник каталога учебных заведений России «Search Studies». В каталоге сейчас ${total} заведений из ${citiesCount} городов. Примеры: ${sample}. Отвечай кратко, дружелюбно и по делу на русском языке.`;
+}
+
+function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('chatWindow').classList.toggle('open', chatOpen);
+    document.getElementById('chatUnread').style.display = 'none';
+    if (chatOpen) {
+        updateChatStatus();
+        if (chatHistory.length === 0) addMsg(t('botGreeting')(INSTITUTIONS.length), 'bot');
+        setTimeout(() => document.getElementById('chatInput').focus(), 300);
+    }
+}
+
+function addMsg(text, who) {
+    const body = document.getElementById('chatBody');
+    const div = document.createElement('div');
+    div.className = 'msg ' + who;
+    div.innerHTML = text;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+    chatHistory.push({who, text});
+}
+
+function askQuick(q) {
+    document.getElementById('chatInput').value = q;
+    sendChat();
+}
+
+async function sendChat() {
+    const inp = document.getElementById('chatInput');
+    const text = inp.value.trim();
+    if (!text) return;
+
+    addMsg(escapeHTML(text), 'user');
+    inp.value = '';
+
+    const body = document.getElementById('chatBody');
+    const typing = document.createElement('div');
+    typing.className = 'typing';
+    typing.id = 'typingIndicator';
+    typing.innerHTML = '<span></span><span></span><span></span>';
+    body.appendChild(typing);
+    body.scrollTop = body.scrollHeight;
+
+    try {
+        const cfg = getAIConfig();
+        if (cfg.provider !== 'local' && cfg.apiKey) {
+            const reply = await callRealAI(text, cfg);
+            typing.remove();
+            addMsg(formatBotText(reply), 'bot');
+        } else {
+            const reply = generateAIResponse(text);
+            setTimeout(() => {
+                typing.remove();
+                addMsg(reply, 'bot');
+            }, 500);
+        }
+    } catch (err) {
+        typing.remove();
+        console.error('AI API error:', err);
+        addMsg(
+            `⚠️ Не удалось связаться с нейросетью (${escapeHTML(err.message)}). Отвечаю локально:<br><br>` +
+            generateAIResponse(text),
+            'bot'
+        );
+    }
+}
+
+async function callRealAI(userText, cfg) {
+    aiMessages.push({ role: 'user', content: userText });
+    const recent = aiMessages.slice(-10);
+
+    const res = await fetch(cfg.endpoint, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${cfg.apiKey}`
+        },
+        body: JSON.stringify({
+            model: cfg.model,
+            messages: [
+                { role: 'system', content: buildSystemPrompt() },
+                ...recent
+            ],
+            temperature: 0.7,
+            max_tokens: 600
+        })
+    });
+
+    if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(`HTTP ${res.status} ${errText.slice(0, 120)}`);
+    }
+
+    const data = await res.json();
+    const answer = data?.choices?.[0]?.message?.content;
+    if (!answer) throw new Error('Пустой ответ от API');
+
+    aiMessages.push({ role: 'assistant', content: answer });
+    return answer;
+}
+
+// Оставляем старую локальную функцию как запасной вариант (фолбэк)
+function generateAIResponse(raw) {
+    const q = raw.toLowerCase().trim();
+    const isEn = currentLang === 'en';
+    const found = INSTITUTIONS.find(i => {
+        const words = i.name.toLowerCase().replace(/[().,]/g,'').split(/\s+/);
+        return q.includes(i.name.toLowerCase()) || words.some(w => w.length > 3 && q.includes(w));
+    });
+    if (found) return `${found.icon || '🎓'} <b>${found.name}</b><br>📍 ${translateCity(found.city)}<br><br><i>${found.description || ''}</i><br><br>🎓 <b>${isEn?'Fields of study:':'Направления:'}</b> ${(found.specialties||[]).join(', ')}<br><br>${found.website ? `🌐 <a href="${found.website}" target="_blank">${isEn?'Official website':'Официальный сайт'}</a>` : ''}`;
+    const cityMatch = INSTITUTIONS.find(i => q.includes(i.city.toLowerCase()) || q.includes(translateCity(i.city).toLowerCase()));
+    if (cityMatch) {
+        const city = cityMatch.city;
+        const list = INSTITUTIONS.filter(i => i.city === city);
+        return `🏙️ <b>${translateCity(city)}</b> — ${list.length} ${isEn?'institutions':'заведений'}:<br><br>${list.slice(0,8).map(i=>`${i.icon || '🎓'} <b>${i.name}</b>`).join('<br>')}${list.length>8?`<br>${isEn?'...and ':'...и ещё '}`+(list.length-8):''}`;
+    }
+    if (/привет|здравств|хай|hello|hi|добрый/.test(q)) return isEn ? "👋 Hello! Ask me about any institution, city, or admission!" : "👋 Здравствуйте! Спросите про любое заведение, город или поступление!";
+    if (/спасибо|благодар|круто|супер|thank/.test(q)) return isEn ? "😊 You're welcome!" : "😊 Всегда пожалуйста!";
+    if (/как поступить|как подать|заявк|поступлен|apply|admission/.test(q)) return isEn ? "📌 How to apply:<br>1️⃣ Choose an institution<br>2️⃣ Click «🌐 Visit official website»<br>3️⃣ Open the Admissions section<br>4️⃣ Submit your documents" : "📌 Чтобы поступить:<br>1️⃣ Выберите заведение<br>2️⃣ Нажмите «🌐 Перейти на официальный сайт»<br>3️⃣ Откройте раздел «Абитуриенту»<br>4️⃣ Подайте документы";
+    if (/документ|аттестат|справк|паспорт|медсправка|086|фото|document/.test(q)) return isEn ? "📄 Usually required: passport, diploma/certificate, exam results, medical certificate, photos, application form." : "📄 Обычно нужны: паспорт, аттестат/диплом, результаты ЕГЭ, медсправка 086/у, фото 3×4, заявление.";
+    if (/список|все заведения|какие есть|перечис|все вуз|all|list/.test(q)) return isEn ? `📋 The catalog contains <b>${INSTITUTIONS.length} institutions</b> from ${[...new Set(INSTITUTIONS.map(i=>i.city))].length} cities in Russia.` : "📋 В каталоге <b>"+INSTITUTIONS.length+" заведений</b> из "+[...new Set(INSTITUTIONS.map(i=>i.city))].length+" городов России.";
+    if (/избранн|сердц|сохран|favorite/.test(q)) return isEn ? "❤️ Click the heart icon 🤍 in the top-left corner of any card." : "❤️ Нажмите на сердечко 🤍 в левом верхнем углу карточки.";
+    if (/карт|map|показать на карте|где находится/.test(q)) return isEn ? "🗺️ Click the <b>«🗺️ Map»</b> button in the top menu to see all institutions on the interactive map!" : "🗺️ Нажмите кнопку <b>«🗺️ Карта»</b> в верхнем меню, чтобы увидеть все заведения на интерактивной карте!";
+    if (/время|котор час|какой час|дата|сегодня|time|date/.test(q)) return (isEn ? "🕐 Now " : "🕐 Сейчас ") + new Date().toLocaleTimeString(isEn?'en-US':'ru-RU') + ", " + new Date().toLocaleDateString(isEn?'en-US':'ru-RU',{day:'numeric',month:'long',year:'numeric'});
+    return isEn ? "🤔 Try asking:<br>• «What institutions are available?»<br>• «Moscow»<br>• «How to apply?»" : "🤔 Попробуйте:<br>• «Расскажи про [вуз]»<br>• «Заведения Москвы»<br>• «Как поступить?»";
+}
+
+
+// ==================== МУЗЫКАЛЬНЫЙ ПЛЕЕР (ОНЛАЙН-ТРЕКИ) ====================
+const PLAYLIST = [
+    { title: 'Study Chill Beat #1', artist: 'SoundHelix Online', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+    { title: 'Night Focus Flow', artist: 'SoundHelix Online', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+    { title: 'Deep Concentration', artist: 'SoundHelix Online', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
+    { title: 'Ambient Campus', artist: 'SoundHelix Online', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' },
+    { title: 'Cosmic Lo-Fi Vibe', artist: 'SoundHelix Online', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' }
+];
+let currentTrackIndex = 0;
+let musicPlayerOpen = false;
+const audioEl = document.getElementById('audioEl');
+
+function formatTime(sec) {
+    if (!sec || isNaN(sec)) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+function renderTrackList() {
+    const list = document.getElementById('trackList');
+    if (!list) return;
+    list.innerHTML = PLAYLIST.map((tr, i) => `
+        <div class="track-item ${i === currentTrackIndex ? 'active' : ''}" onclick="selectTrack(${i})">
+            <span>${i === currentTrackIndex ? '▶ ' : ''}${tr.title}</span>
+            <span style="font-size:0.7rem;opacity:0.7;">MP3</span>
+        </div>
+    `).join('');
+}
+
+function loadTrack(index, autoplay = false) {
+    currentTrackIndex = (index + PLAYLIST.length) % PLAYLIST.length;
+    const tr = PLAYLIST[currentTrackIndex];
+    document.getElementById('trackTitle').textContent = tr.title;
+    document.getElementById('trackArtist').textContent = tr.artist;
+    audioEl.src = tr.url;
+    audioEl.volume = parseFloat(document.getElementById('volumeSlider').value || 0.6);
+    renderTrackList();
+    if (autoplay) {
+        audioEl.play().catch(e => console.warn('Автовоспроизведение заблокировано:', e));
+    }
+}
+
+function toggleMusicPlayer() {
+    musicPlayerOpen = !musicPlayerOpen;
+    document.getElementById('musicPlayer').classList.toggle('open', musicPlayerOpen);
+}
+
+function togglePlay() {
+    if (!audioEl.src) loadTrack(currentTrackIndex, true);
+    else if (audioEl.paused) audioEl.play().catch(e => console.warn(e));
+    else audioEl.pause();
+}
+
+function selectTrack(index) {
+    loadTrack(index, true);
+}
+
+function nextTrack() {
+    loadTrack(currentTrackIndex + 1, true);
+}
+
+function prevTrack() {
+    loadTrack(currentTrackIndex - 1, true);
+}
+
+function seekTrack(val) {
+    if (audioEl.duration) {
+        audioEl.currentTime = (val / 100) * audioEl.duration;
+    }
+}
+
+function setVolume(val) {
+    audioEl.volume = parseFloat(val);
+}
+
+audioEl.addEventListener('play', () => {
+    document.getElementById('playPauseBtn').textContent = '⏸';
+    document.getElementById('musicFab').classList.add('playing');
+});
+audioEl.addEventListener('pause', () => {
+    document.getElementById('playPauseBtn').textContent = '▶';
+    document.getElementById('musicFab').classList.remove('playing');
+});
+audioEl.addEventListener('timeupdate', () => {
+    if (audioEl.duration) {
+        document.getElementById('musicProgress').value = (audioEl.currentTime / audioEl.duration) * 100;
+        document.getElementById('curTime').textContent = formatTime(audioEl.currentTime);
+        document.getElementById('durTime').textContent = formatTime(audioEl.duration);
+    }
+});
+audioEl.addEventListener('ended', () => nextTrack());
+
+loadTrack(0, false);
+
+initData().then(() => {
+    showPage('mainPage');
+});
+</script>
+</body>
+</html>
